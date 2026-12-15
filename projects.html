@@ -95,26 +95,26 @@
 </section>
 
 
-<p>From sequence alignment to user understanding, from Burrows&ndash;Wheeler transform to Graph RAG,
-the apparent diversity of topics resolves
+<p>From sequence alignment to user understanding, from the Burrows&ndash;Wheeler transform (BWT) to
+Graph RAG, the apparent diversity of my work resolves
 into <b>one through-line</b>: compact, efficient, and structure-faithful computation that makes
 large-scale data <i>searchable, matchable, and understandable</i>.
 The domains changed &mdash; genomes, then user and transaction graphs, now knowledge and language
-&mdash; and one methodology persisted throughout. Proposed around 2015&ndash;2016 and named
-<a href="compact_computing.html"><b>Compact Computing (凝练计算)</b></a> (developed in full in a technical report), it is the foundation beneath every thread on this page rather
+&mdash; and one methodology persisted throughout. I proposed and named it
+<a href="compact_computing.html"><b>Compact Computing (凝练计算)</b></a> around 2015&ndash;2016;
+the technical report develops it in full. It is the foundation beneath every thread rather
 than a thread of its own: a style of computing that centers on data and fuses algorithms with
 systems for full-stack performance. Its signature is operating directly on
-<i>compressed, sparse, or elastic representations</i> &mdash; Burrows&ndash;Wheeler transform and
-suffix arrays for genome-scale indexing, CSR-based sparse matrix&ndash;vector multiplication on
-GPUs, compiler-generated sparse kernels for GNNs &mdash; and it now extends to the foundation-model
-era through KV-cache reuse for RAG and tree speculation for hybrid-attention language models.
+<i>compressed, sparse, or elastic representations</i> &mdash; BWT and suffix arrays for
+genome-scale indexing, compressed sparse row (CSR) formats for sparse matrix&ndash;vector
+multiplication on GPUs, compiler-generated sparse kernels for graph neural networks (GNNs) &mdash;
+and it now extends to the foundation-model era through key&ndash;value (KV) cache reuse for
+retrieval-augmented generation (RAG) and tree speculation for hybrid-attention language models.
 Compact Computing consists of three components in principle: (1) tightly-coupled architectures
 (CPUs, GPUs, Xeon Phis, clusters), (2) compressive and elastic data representation, and (3)
-efficient, scalable, service-oriented algorithms. This page reorganizes the work along five
-threads; the full publication list, with most entries tagged by their thread, is on the
-<a href="publications.html">Publications</a> page. First-of-kind claims from <b>formally accepted and
-published journal, conference, or workshop papers</b> are attributed to their papers in the
-narrative; arXiv preprints and technical reports are marked as such and are not counted as
+efficient, scalable, service-oriented algorithms. I attribute first-of-kind claims from <b>formally
+accepted and published journal, conference, or workshop papers</b> to their papers in the
+narrative; I mark arXiv preprints and technical reports as such and do not count them as
 formal publications.</p>
 
 <h2 class="t1" id="t1">T1 &middot; Sequence Intelligence</h2>
@@ -131,22 +131,23 @@ formal publications.</p>
     <p class="representative-work">CUSHAW · CUDASW++ · Musket</p>
   </div>
 </div>
-<p>The first act, 2009&ndash;2017: in retrospect, a <i>search engine for the genome</i>. The pipeline
+<p>My first act, 2009&ndash;2017: in retrospect, a <i>search engine for the genome</i>. The pipeline
 was always the same one we now use everywhere else &mdash; build a compact index (BWT, suffix array,
 k-mer tables), search against it with approximate matching (Smith&ndash;Waterman, seed&ndash;extend
 alignment), and understand the results (variant calling, metagenomic quantification). The same
 compact-first habits run many-to-many as well: multiple alignment compares all sequence pairs with
-pair-HMM posteriors, and motif discovery runs EM over k-mer seeds. The CUSHAW suite, CUDASW++ and
+pair hidden Markov model (pair-HMM) posteriors, and motif discovery runs expectation&ndash;maximisation
+(EM) over k-mer seeds. The CUSHAW suite, CUDASW++ and
 SWAPHI families of tools were accelerated across the full hardware spectrum of the day &mdash; CUDA
 GPUs, Xeon Phi coprocessors, UPC++ clusters &mdash; and three of them were rated by NVIDIA as popular
-GPU-accelerated applications; DecGPU was reported by GenomeWeb. Several papers claim first-of-kind
+GPU-accelerated applications; DecGPU was reported by GenomeWeb. Several of my papers introduce first-of-kind
 systems or methods: SWAPHI and SWAPHI-LS, the first Smith-Waterman algorithms on Xeon Phi for
 protein-database and long-DNA search (<i>ASAP</i> 2014; <i>IEEE Cluster</i> 2014); Kmerind, the first
-distributed-memory k-mer indexing library (<i>ACM-BCB</i> 2016 / <i>IEEE/ACM TCBB</i> 2019); DecGPU,
+flexible parallel library for distributed-memory k-mer indexing (<i>ACM-BCB</i> 2016 / <i>IEEE/ACM TCBB</i> 2019); DecGPU,
 the first parallel and distributed CUDA+MPI error corrector for high-throughput reads (<i>BMC
-Bioinformatics</i> 2011); and HECTOR, described in its paper as the first investigation of a
+Bioinformatics</i> 2011); and HECTOR, which we described in the paper as the first investigation of a
 homopolymer-spectrum approach to correcting indel errors in 454 pyrosequencing data (<i>BMC
-Bioinformatics</i> 2014). This era internalized the habits that still shape the work: domain
+Bioinformatics</i> 2014). This era internalised the habits that still shape my work: domain
 problem &rarr; compact data structure &rarr; parallel algorithm &rarr; open-source tool.</p>
 
 <h4>Example work</h4>
@@ -183,27 +184,27 @@ and more) are catalogued on the <a href="software.html">Software</a> page.</p>
     <p class="representative-work">LightSpMV · TeGraph · TEA</p>
   </div>
 </div>
-<p>The second act began at Ant Group in 2017, when the "database being searched" became the graph:
-hundred-million-user banking relationships, transactions, and behaviors. The graph itself had in
-fact entered the picture during the genome years: PASHA's de Bruijn-graph assembly of large genomes (2011)
-was an early large-graph compute problem in the record, and LightSpMV (2015,
+<p>My second act began at Ant Group in 2017, when the "database being searched" became the graph:
+hundred-million-user banking relationships, transactions, and behaviours. The graph had in
+fact entered my work during the genome years: PASHA's de Bruijn-graph assembly of large genomes (2011)
+was itself an early large-graph compute problem, and LightSpMV (2015,
 <font color="#ff0000"><b>Best Paper Award</b></font>) distilled the workhorse primitive of graph
 analytics &mdash; CSR-based sparse matrix&ndash;vector multiplication on GPUs &mdash; into a
-general-purpose kernel. At Ant, he led
+general-purpose kernel. At Ant, I led
 <a href="https://arxiv.org/abs/2104.10569">GeaLearning (alias GraphTheta; preprint)</a> &mdash; the first
-distributed, scalable graph learning system built on the vertex-centric graph processing paradigm
-&mdash; whose landing on Zhima Credit in Alipay was listed in Ant Technology Memorabilia 2020 and
-which is a core component of GeaGraph (alias TuGraph), recognized as a World's Leading Internet
-Scientific and Technological Achievement at the World Internet Conference 2021. The team broke the
-world record on the Stanford Open Graph Benchmark proteins leaderboard in 2021. Beyond the flagship
-system, the thread covers the temporal-graph stack (TeGraph, described in its paper as the first
-general-purpose temporal graph computing engine; TEA, described in its paper as the first highly
-efficient general-purpose temporal graph random-walk engine; T-GCN, described in its paper as the
-first sampling-based streaming GNN system; and TeMatch), compiler and GPU optimizations for GNN
+distributed, scalable graph learning system built on the vertex-centric graph processing paradigm.
+It landed on Zhima Credit in Alipay (listed in Ant Technology Memorabilia 2020) and is a core
+component of GeaGraph (alias TuGraph), recognised as a World's Leading Internet Scientific and
+Technological Achievement at the World Internet Conference 2021. My team broke the
+world record on the Stanford Open Graph Benchmark (OGB) proteins leaderboard in 2021. Beyond the flagship
+system, my work spans the temporal-graph stack (TeGraph, which we described in the paper as the first
+general-purpose temporal graph computing engine; TEA, which we described in the paper as the first highly
+efficient general-purpose temporal graph random-walk engine; T-GCN, which we described in the paper as the
+first sampling-based streaming GNN system; and TeMatch), compiler and GPU optimisations for GNN
 training/inference, and graph learning
 methodology from heterogeneous graph architecture search, heterogeneous graph augmentation, and
-materialization-free community detection (SIGMOD 2025) to graph attention designs, benchmarks and
-defenses for text-attributed graph learning, and tabular foundation models as graph anomaly
+materialisation-free community detection (SIGMOD 2025) to graph attention designs, benchmarks and
+defences for text-attributed graph learning, and tabular foundation models as graph anomaly
 detectors; the foundation-model line continues in <a href="#t3">Thread T3</a>.</p>
 
 <h4>Example work</h4>
@@ -244,13 +245,13 @@ detectors; the foundation-model line continues in <a href="#t3">Thread T3</a>.</
     <p class="representative-work">GraphCLIP · FOUNDv2</p>
   </div>
 </div>
-<p>GraphCLIP and the FOUND series are one technology applied to two worlds: pretrain over
+<p>In my work, GraphCLIP and the FOUND series apply one technology to two worlds: pretrain over
 large graphs, then transfer across domains, scenarios and tasks. GraphCLIP brings the playbook to
 text-attributed graphs, making graph foundation models transferable across domains; the FOUND
 series brings it to user graphs &mdash; from FOUND, a transferable and forecastable user-targeting
-foundation model (WWW 2025 industry track), through FOUNDv2's unified user quantized tokenizers
-for user representation (KDD 2026, oral; the paper describes it as the first framework to transform
-multi-source heterogeneous user data into a standardized and discrete token space), to the Query as
+foundation model (WWW 2025 industry track), through FOUNDv2's unified user quantised tokenizers
+for user representation (KDD 2026, oral; we described it in the paper as the first framework to transform
+multi-source heterogeneous user data into a standardised and discrete token space), to the Query as
 Anchor framework's scenario-adaptive user representation
 via a large language model &mdash; turning user understanding into a pretrain-once,
 transfer-everywhere capability.</p>
@@ -277,13 +278,13 @@ transfer-everywhere capability.</p>
     <p class="representative-work">GraphRPM · GraphFAS · Recommendation</p>
   </div>
 </div>
-<p>Graph intelligence points at people. This thread turns the engines of T3 into understanding of
-users and protection of trust: recommendation as the matching of users to items over big graphs
-&mdash; from path-based candidate item matching in recommenders, CTR prediction, multi-behavior
-sequential and cold-start recommendation to agentic point-of-interest recommendation (Agent4POI,
-ACM MM 2026; described in its paper as the first POI recommendation framework to generate
-context-conditioned multimodal representations at recommendation time); and trust
-intelligence as graph-powered risk control for industrial transaction networks, backbone of the
+<p>Graph intelligence points at people. This thread turns it toward understanding users and protecting
+trust: recommendation as the matching of users to items over big graphs
+&mdash; from path-based candidate item matching in recommenders, click-through-rate (CTR) prediction, multi-behaviour
+sequential and cold-start recommendation to agentic point-of-interest recommendation (Agent4POI, ACM MM 2026), which we described in the paper as
+the first POI recommendation framework to generate
+context-conditioned multimodal representations at recommendation time; and trust
+intelligence as graph-powered risk control for industrial transaction networks, the backbone of the
 award-winning Alipay credit system and of the joint industry white paper <a href="https://github.com/yongchao-liu/yongchao-liu.github.io/blob/master/data/%E5%9B%BE%E9%A3%8E%E6%8E%A7%E8%A1%8C%E4%B8%9A%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A.pdf">图风控行业技术报告</a>. The user-foundation-model line of this story sits in <a href="#t3">Thread T3</a>.</p>
 
 <h4>Example work</h4>
@@ -311,16 +312,15 @@ award-winning Alipay credit system and of the joint industry white paper <a href
     <p class="representative-work">Graph RAG · GTA-RAG · AutoRAGTuner</p>
   </div>
 </div>
-<p>The current act: when the data became language and knowledge, the through-line &mdash; index,
-retrieve, match, understand &mdash; re-emerged as RAG. He is a co-author of the globally
-recognized survey "<a href="https://dl.acm.org/doi/10.1145/3777378">Graph Retrieval-Augmented
-Generation: A Survey</a>" (ACM TOIS 2026, <b>ESI Highly Cited Paper</b>; described in its paper as
-the first comprehensive overview of GraphRAG methodologies), and the thread extends it
+<p>In my current act, as the data became language and knowledge, the through-line &mdash; index,
+retrieve, match, understand &mdash; re-emerged as RAG. I co-authored the globally
+recognised survey "<a href="https://dl.acm.org/doi/10.1145/3777378">Graph Retrieval-Augmented
+Generation: A Survey</a>" (ACM TOIS 2026; <b>Essential Science Indicators (ESI) Highly Cited Paper</b>; we described it in the paper as
+the first comprehensive overview of GraphRAG methodologies), and my work extends it
 in both directions: reasoning quality &mdash; graph-trajectory-augmented reinforcement learning for
 multi-turn RAG (GTA-RAG), multi-hop multi-setting graph question answering (M3GQA), subgraph
-retrieval enhanced by graph&ndash;text alignment, vision-guided knowledge-graph reasoning with LLMs
-(Foresight-on-Graph), and multi-agent graph reasoning; and serving efficiency &mdash; declarative
-auto-optimization of RAG pipelines (AutoRAGTuner), KV-cache reuse (Decoupled Attention Fusion),
+retrieval enhanced by graph&ndash;text alignment, vision-guided knowledge-graph reasoning with large language models (LLMs; Foresight-on-Graph), and multi-agent graph reasoning; and serving efficiency &mdash; declarative
+auto-optimisation of RAG pipelines (AutoRAGTuner), KV-cache reuse (Decoupled Attention Fusion),
 long-context prefilling acceleration (CutAttn) and tree speculation for hybrid-attention models
 (<i>Twig</i>, <b>HPCA 2027</b>) &mdash; the <a href="compact_computing.html">Compact Computing</a> habits applied to LLMs.</p>
 
@@ -340,12 +340,12 @@ long-context prefilling acceleration (CutAttn) and tree speculation for hybrid-a
 
 <h2>Explorations Beyond the Threads</h2>
 <hr>
-<p>A few pieces of work do not sit inside the five threads but enrich them: federated and
+<p>A few pieces of my work do not sit inside the five threads but enrich them: federated and
 privacy-preserving learning (DiVerFed, Best Student Paper at KSEM 2024; "Integer is Enough"), general
-optimization methodology for deep learning (AGD at NeurIPS 2023; weighted sharpness-aware
+optimisation methodology for deep learning (AGD at NeurIPS 2023; weighted sharpness-aware
 minimization at KDD 2023), hardware-aware acceleration of deep learning (Woodpecker-DL, preprint),
-general-purpose parallel primitives (LightPCC, described in its paper as the first parallel and
-distributed all-pairs PCC computation on Xeon Phi clusters, <b>SBAC-PAD 2016</b>; LightScan and
+general-purpose parallel primitives (LightPCC, which we described in the paper as the first parallel and
+distributed all-pairs Pearson correlation coefficient (PCC) computation on Xeon Phi clusters, <b>SBAC-PAD 2016</b>; LightScan and
 Kendall's tau, preprints), and earlier heterogeneous-computing collaborations such as the PyCAC
 concurrent atomistic-continuum simulation environment.</p>
 
