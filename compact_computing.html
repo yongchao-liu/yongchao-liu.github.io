@@ -111,7 +111,7 @@ structure-faithful compact representations &mdash; compressed, sparse, or elasti
 them with the algorithms and systems that execute them. Its thesis is that the scalability of
 intelligence is governed less by raw hardware than by how faithfully computation <i>compresses the
 intrinsic structure of data</i>. This report distils the paradigm into five first principles, then
-grounds the argument in the author's published work along four eras &mdash; sequence intelligence (the
+grounds the argument in the author's research record along four eras &mdash; sequence intelligence (the
 genome as a search engine), graph intelligence (from sparse primitives to distributed learning),
 foundation models (from graphs to users), and retrieval-augmented reasoning, agents, and efficient
 LLM serving, with user and trust intelligence running across them. Because
@@ -120,7 +120,10 @@ materials simulation, privacy-preserving learning, and large-model serving, Comp
 constitutes a unifying technical paradigm rather than a domain technique. It is the enabling
 physics beneath a unifying ambition &mdash; <b>Scaling Computational Intelligence</b> &mdash; intelligence
 that scales because computation is kept <i>compact, efficient, and faithful to the structure of data</i>
-at every scale and in every domain the work reaches.</p>
+at every scale and in every domain the work reaches. First-of-kind claims from <b>formally accepted and
+published journal, conference, or workshop papers</b> are attributed to their papers in the
+narrative; arXiv preprints and technical reports are marked as such and are not counted as
+formal publications.</p>
 
 <h2 id="s1">1. Introduction: the through-line and the question</h2>
 <p>Software and data have a tangled history, and most of that history is a history of <i>compaction</i>.
@@ -150,7 +153,7 @@ this report answers is the one a broad claim must justify: <i>is Compact Computi
 &mdash; something that generalises across data, hardware, and disciplines &mdash; or merely a recurring
 habit?</i></p>
 
-<p>The argument that follows is that it is a paradigm, and that the evidence is the published record
+<p>The argument that follows is that it is a paradigm, and that the evidence is the research record
 itself: the same five principles, instantiated with different data on different hardware, produced
 independent advances in genomics, graph systems, foundation models, and large-model serving. The reach that
 this paradigm has achieved &mdash; <i>Scaling Computational Intelligence</i> &mdash; is the subject of <a href="#s10">&sect;10</a>.</p>
@@ -220,7 +223,7 @@ first question is what can be left un-materialised and what structure must survi
 </section>
 
 <h2 id="s3">3. First principles</h2>
-<p>Five principles, each drawn from the published record, constitute the paradigm.</p>
+<p>Five principles, each drawn from the research record, constitute the paradigm.</p>
 
 <nav class="principles-overview" id="principles-overview" aria-label="Five first principles">
   <a class="principle-card" href="#s31"><span class="principle-number" aria-hidden="true">01</span>
@@ -282,7 +285,7 @@ day &mdash; CUDA GPUs, Xeon Phi coprocessors, UPC++ clusters &mdash; within a si
 (CUDASW++ 3.0, <i>BMC Bioinformatics</i> 2013; SWAPHI-LS, <i>IEEE Cluster</i> 2014; CUSHAW2-GPU,
 <i>IEEE Design &amp; Test</i> 2014; DecGPU, <i>BMC Bioinformatics</i> 2011). At Ant the same principle
 scaled from a single CSR kernel (LightSpMV) to the first distributed, scalable graph-learning system
-on the vertex-centric paradigm, GeaLearning/GraphTheta, which became a core component of
+on the vertex-centric paradigm, GeaLearning/GraphTheta (preprint), which became a core component of
 GeaGraph (TuGraph), recognised as a World's Leading Internet Scientific and Technological Achievement
 at the World Internet Conference 2021, and broke the world record on the Stanford Open Graph Benchmark
 proteins leaderboard in 2021. In the LLM era the co-design target is the <i>serving stack</i>:
@@ -296,15 +299,18 @@ family, indexing and search, and approximate matching &mdash; once compactly opt
 hardware spectrum, transfers across domains. <b>LightSpMV</b> distils the workhorse of graph analytics,
 CSR-based sparse matrix&ndash;vector multiplication on GPUs, into a general-purpose kernel that is reused
 from graph processing through GNN training (<i>IEEE ASAP</i> 2015, Best Paper Award;
-<i>J. Signal Processing Systems</i> 2018). <b>LightScan</b> distils the scan primitive on many-core
-processors; the SIMD-vectorised <b>Kendall's tau</b> computation distils a statistical primitive, and parallel <b>pairwise-correlation</b>
-computation extends to Intel Xeon Phi clusters (<i>SBAC-PAD</i> 2016). These are
-not tied to genomics or graphs &mdash; they are <i>the compaction of a primitive</i>, which is why a
-genome-alignment kernel and a GNN-aggregation kernel can share an ancestry. Even genome assembly,
-retrospectively, was a graph problem: <b>de Bruijn graph assembly</b> of large genomes was the first
-large-graph compute problem tackled (<i>BMC Bioinformatics</i> 2011), and <b>OpenGraphAssembly</b>
-recast the building blocks of graph-based assembly as modular, parallel, reusable
-components &mdash; an explicit act of distillation.</p>
+<i>J. Signal Processing Systems</i> 2018). <b>LightScan</b> (preprint) distils the scan primitive on
+many-core processors; the SIMD-vectorised <b>Kendall's tau</b> computation (preprint) distils a
+statistical primitive; <b>LightPCC</b>, described in its paper as the first parallel and distributed
+all-pairs PCC computation on Intel Xeon Phi clusters (<i>SBAC-PAD</i> 2016), extends the same idea to
+pairwise correlation. These
+are not tied to genomics or graphs &mdash; they are <i>the compaction of a primitive</i>, which is why
+a genome-alignment kernel and a GNN-aggregation kernel can share an ancestry. Even genome assembly,
+retrospectively, was a graph problem: <b>PASHA</b> parallelised de Bruijn-graph assembly of large
+genomes &mdash; an early large-graph compute problem in the record (<i>BMC Bioinformatics</i> 2011)
+&mdash; and the unpublished <b>OpenGraphAssembly</b> abstract (ResearchGate, 2015) recast the building
+blocks of graph-based assembly as modular, parallel, reusable components &mdash; an explicit act of
+distillation.</p>
 
 <h3 id="s35">3.5 Comprehension as the terminal operation (searchable &rarr; matchable &rarr; understandable)</h3>
 <p>A compact computation is not complete until it produces <i>understanding</i>. The pipeline always
@@ -312,9 +318,12 @@ ends in a decision: an aligned read becomes a called variant (SNVSniffer, <i>IEE
 <i>BMC Systems Biology</i> 2016); a traversed graph becomes a risk flag or a recommendation (FAF,
 <i>CIKM</i> 2023; GraphRPM, <i>ECML PKDD</i> 2024; path-based candidate matching, <i>SIGIR</i> 2021); a
 retrieved subgraph becomes an answer (subgraph retrieval enhanced by graph&ndash;text alignment,
-<i>ECML PKDD</i> 2024; M3GQA, <i>ACL</i> 2025; GTA-RAG, <i>EMNLP</i> 2026). Compact Computing therefore
-spans the full <i>index &rarr; retrieve &rarr; match &rarr; understand</i> stack; the comprehension layer
-is what makes the compaction &ldquo;intelligence&rdquo; rather than compression.</p>
+<i>ECML PKDD</i> 2024; M3GQA, <i>ACL</i> 2025; GTA-RAG, <i>EMNLP</i> 2026 Findings). On the user-facing
+side, Agent4POI is described in its paper as the first POI recommendation framework to generate
+context-conditioned multimodal representations at recommendation time (<i>ACM MM</i> 2026). Compact
+Computing therefore spans the full <i>index &rarr; retrieve &rarr; match &rarr; understand</i> stack;
+the comprehension layer is what makes the compaction &ldquo;intelligence&rdquo; rather than
+compression.</p>
 
 <section class="eras-overview visual-panel" id="eras-overview" aria-labelledby="eras-title">
   <p class="visual-eyebrow">The same method across changing data</p>
@@ -327,7 +336,7 @@ is what makes the compaction &ldquo;intelligence&rdquo; rather than compression.
     </a>
     <a class="era-card visual-t2" href="#s5">
       <span class="era-number">Era II</span><strong>Graph Intelligence</strong>
-      <span>CSR · sparse kernels · sampled subgraphs</span><span class="era-work">LightSpMV · GraphTheta</span>
+      <span>CSR · sparse kernels · sampled subgraphs</span><span class="era-work">LightSpMV · TeGraph</span>
     </a>
     <a class="era-card visual-t3" href="#s6">
       <span class="era-number">Era III</span><strong>Foundation Models</strong>
@@ -350,21 +359,28 @@ the Burrows&ndash;Wheeler transform (CUSHAW, <i>Bioinformatics</i> 2012) and ext
 hybrid seeding (CUSHAW2-GPU, <i>IEEE Design &amp; Test</i> 2014; CUSHAW3, <i>PLOS ONE</i> 2014); the BWT
 and suffix array were constructed in parallel and space-efficient form for big genome data (<i>IEEE
 TCBB</i> 2016); <i>k</i>-mer indexing was generalised on distributed memory as Kmerind (<i>ACM-BCB</i>
-2016; <i>IEEE/ACM TCBB</i> 2019). <b>Approximate search.</b> Smith&ndash;Waterman protein database search was
-accelerated by coupling CPU and GPU SIMD (CUDASW++ 3.0, <i>BMC Bioinformatics</i> 2013), pushed onto
-Xeon Phi (SWAPHI-LS, <i>IEEE Cluster</i> 2014), and hybridised across
-CPU+GPU for large-scale protein search (SWhybrid, <i>IEEE IPDPS</i> 2017); seed-verification was
-parallelised for ungapped alignment (PUNAS, <i>IEEE IPDPS</i> 2017). <b>Error correction and
-assembly</b> treated sequencing noise compactly: Musket, a multistage <i>k</i>-mer spectrum error
-corrector (<i>Bioinformatics</i> 2013), and DecGPU, distributed error correction on massively parallel
-GPUs using CUDA and MPI (<i>BMC Bioinformatics</i> 2011), with parallelised de Bruijn-graph assembly
-of large genomes (<i>BMC Bioinformatics</i> 2011) &mdash; the first large-graph compute problem in the
-record. <b>Understanding.</b> SNVSniffer integrated germline and somatic variant calling on Bayesian
-models (<i>BIBM</i> 2015 / <i>BMC Systems Biology</i> 2016); AFS performed metagenomic identification
-and quantification of species composition (<i>Bioinformatics</i> 2017). <b>Multiple alignment and
-motif discovery</b> &mdash; MSAProbs (<i>Bioinformatics</i> 2010) and CUDA-MEME (<i>Pattern Recognition
-Letters</i> 2010) &mdash; rounded out the toolkit; three of these tools were rated by NVIDIA as popular GPU-accelerated
-applications, and DecGPU was reported by GenomeWeb.</p>
+2016; <i>IEEE/ACM TCBB</i> 2019). <b>Approximate search.</b> Smith&ndash;Waterman protein database
+search was accelerated by coupling CPU and GPU SIMD (CUDASW++ 3.0, <i>BMC Bioinformatics</i> 2013),
+pushed onto Xeon Phi (SWAPHI-LS, <i>IEEE Cluster</i> 2014), and hybridised across CPU+GPU for
+large-scale protein search (SWhybrid, <i>IEEE IPDPS</i> 2017); seed-verification was parallelised for
+ungapped alignment (PUNAS, <i>IEEE IPDPS</i> 2017); and bit-parallel approximate matching was mapped
+onto GPUs and Xeon Phi as XBitPar (<i>SBAC-PAD</i> 2014 / <i>Parallel Computing</i> 2016).
+<b>Error correction and assembly</b> treated sequencing noise compactly: Musket, a multistage
+<i>k</i>-mer spectrum error corrector (<i>Bioinformatics</i> 2013), and DecGPU, distributed error
+correction on massively parallel GPUs using CUDA and MPI (<i>BMC Bioinformatics</i> 2011), with
+parallelised de Bruijn-graph assembly of large genomes (<i>BMC Bioinformatics</i> 2011) &mdash; an
+early large-graph compute problem in the record. <b>Understanding.</b> SNVSniffer integrated germline
+and somatic variant calling on Bayesian models (<i>BIBM</i> 2015 / <i>BMC Systems Biology</i> 2016);
+AFS performed metagenomic identification and quantification of species composition
+(<i>Bioinformatics</i> 2017). <b>Multiple alignment and motif discovery</b> &mdash; MSAProbs
+(<i>Bioinformatics</i> 2010) and CUDA-MEME (<i>Pattern Recognition Letters</i> 2010) &mdash; rounded
+out the toolkit; three of these tools were rated by NVIDIA as popular GPU-accelerated applications,
+and DecGPU was reported by GenomeWeb. Several papers claim first-of-kind systems or methods: SWAPHI
+and SWAPHI-LS, the first Smith-Waterman algorithms on Xeon Phi for protein-database and long-DNA
+search; Kmerind, the first distributed-memory k-mer indexing library; DecGPU, the first parallel and
+distributed CUDA+MPI error corrector for high-throughput reads; and HECTOR, described in its paper as
+the first investigation of a homopolymer-spectrum approach to correcting indel errors in 454
+pyrosequencing data (<i>BMC Bioinformatics</i> 2014).</p>
 
 <p>The through-line is unmistakable: <i>domain problem &rarr; compact data structure &rarr; parallel
 algorithm &rarr; open-source tool</i> (CUSHAW book chapter, Springer 2017). Every step is an instance of
@@ -373,27 +389,32 @@ next the conviction that compaction, not volumetric force, is the lever.</p>
 
 <h2 id="s5">5. Era II &mdash; Graph Intelligence: from sparsity to distributed learning</h2>
 <p>The second act began at Ant Group in 2017, when &ldquo;the database being searched&rdquo; became the graph
-&mdash; and the graph had in fact been present since the genome years. Two bridging works made the
-continuity explicit: de Bruijn graph assembly of large genomes (<i>BMC Bioinformatics</i> 2011) as the
-first large-graph compute problem, and <b>LightSpMV</b> (<i>IEEE ASAP</i> 2015, Best Paper Award;
-<i>J. Signal Processing Systems</i> 2018) which distilled CSR-based sparse matrix&ndash;vector
-multiplication on GPUs into the general-purpose kernel that vertex-centric graph processing would
-later build on. <b>OpenGraphAssembly</b> recast genome assembly's building blocks
-as modular, parallel, graph-native components &mdash; the conceptual hinge from sequence to graph.</p>
+&mdash; and the graph had in fact been present since the genome years. Two published papers and one
+unpublished abstract made the continuity explicit. PASHA's de Bruijn-graph assembly of large genomes
+(<i>BMC Bioinformatics</i> 2011) was an early large-graph compute problem in the record. <b>LightSpMV</b>
+(<i>IEEE ASAP</i> 2015, Best Paper Award; <i>J. Signal Processing Systems</i> 2018) distilled CSR-based
+sparse matrix&ndash;vector multiplication on GPUs into the general-purpose kernel that vertex-centric
+graph processing would later build on. The unpublished <b>OpenGraphAssembly</b> abstract (ResearchGate,
+2015) recast genome assembly's building blocks as modular, parallel, graph-native components &mdash; the
+conceptual hinge from sequence to graph, though it is not counted as a formal publication.</p>
 
-<p><b>Distributed graph learning systems.</b> <a href="projects.html#t2">GeaLearning (alias GraphTheta)</a> was the first
-distributed, scalable graph learning system built on the vertex-centric graph processing paradigm; its
+<p><b>Distributed graph learning systems.</b>
+<a href="projects.html#t2">GeaLearning (alias GraphTheta; preprint)</a> was the first distributed,
+scalable graph learning system built on the vertex-centric graph processing paradigm; its
 landing on Zhima Credit in Alipay was listed in Ant Technology Memorabilia 2020, it is a core component
 of GeaGraph (TuGraph), recognised at the World Internet Conference 2021, and the team broke the OGB
 proteins world record in 2021. The system was supported by a general information-propagation algorithm,
-GIPA.</p>
+GIPA (preprint).</p>
 
-<p><b>Temporal and streaming graphs &mdash; the elastic representation.</b> TeGraph (<i>ICDE</i> 2022) and
-TeGraph+ (<i>IEEE TPDS</i> 2024) provided a general-purpose temporal graph computing engine with
-flexible edge modifications; TEA (<i>EuroSys</i> 2023) and TEA+ (<i>ACM TACO</i> 2024) gave a
-temporal-graph random-walk engine with hybrid storage; TeMatch (<i>ICDE</i> 2025) added fast temporal
-subgraph matching; T-GCN (<i>PACT</i> 2022) delivered a sampling-based streaming GNN with hybrid
-architecture; ATLAS (<i>ICPP</i> 2026) an asynchronous state-aware pipeline for temporal GNN training.</p>
+<p><b>Temporal and streaming graphs &mdash; the elastic representation.</b> TeGraph (<i>ICDE</i> 2022),
+described in its paper as the first general-purpose temporal graph computing engine, was extended by
+TeGraph+ (<i>IEEE TPDS</i> 2024) with flexible edge modifications; TEA (<i>EuroSys</i> 2023), described
+in its paper as the first highly efficient general-purpose temporal graph random-walk engine, was
+extended by TEA+ (<i>ACM TACO</i> 2024) with a hybrid storage architecture;
+TeMatch (<i>ICDE</i> 2025) added fast temporal subgraph matching; T-GCN (<i>PACT</i> 2022), described
+in its paper as the first sampling-based streaming GNN system, delivered a sampling-based streaming
+GNN with hybrid architecture; ATLAS (<i>ICPP</i> 2026) added an asynchronous
+state-aware pipeline for temporal GNN training.</p>
 
 <p><b>Compiler and GPU co-design for GNNs.</b> G-Sparse (<i>PACT</i> 2023) gave compiler-driven
 acceleration for generalised sparse computation for GNNs on modern GPUs; the GPC poster (<i>EuroSys</i>
@@ -405,8 +426,8 @@ block-centric GPU co-design for real-time range-top-<i>k</i> query at scale (<i>
 attacked load-aware dynamic graph pattern matching on GPUs (<i>IEEE TKDE</i> 2026); DGS gave a
 GPU-based adaptive graph sampling framework (<i>ACM TACO</i> 2026); OTM delivered efficient
 <i>k</i>-order core maintenance in large-scale dynamic hypergraphs (<i>ACM TKDD</i> 2025); GraphGen and
-GraphGen+ provided distributed graph sample generation on industry-scale graphs (<i>EuroSys</i> 2024,
-2025).</p>
+GraphGen+ provided distributed graph sample generation on industry-scale graphs (<i>EuroSys</i> 2024
+and 2025 poster tracks).</p>
 
 <p><b>Graph learning methodology &mdash; compaction at the model level.</b> Community detection in
 heterogeneous information networks <i>without materialisation</i> (<i>SIGMOD</i> 2025) is the principle
@@ -418,29 +439,31 @@ augmentation (<i>WWW</i> 2023), graph triple attention networks from a decoupled
 (<i>ICLR</i> 2026), taxonomy-informed representation learning in text-rich networks (<i>KDD</i> 2026), a
 comprehensive benchmark for attributed graph clustering bridging academia and industry (<i>NeurIPS</i>
 2026), tabular foundation models as strong graph anomaly detectors (<i>WWW</i> 2026), and explorations
-of large language models as predictors in dynamic text-attributed graphs. The Graph+AI
+of large language models as predictors in dynamic text-attributed graphs (preprint). The Graph+AI
 white paper (2024) surveyed the confluence that this methodology now navigates.</p>
 
 <p>In this era the three components are all visibly load-bearing: the hardware spectrum (distributed
 clusters, GPUs, single-machine multicore), the elastic representation (temporal, streaming, sampled,
-hypergraph), and the service-oriented systems (GeaLearning, TeGraph, TEA) that ship the compaction to
-production.</p>
+hypergraph), and the service-oriented systems (GeaLearning [preprint], TeGraph, TEA) that ship the
+compaction to production.</p>
 
 <h2 id="s6">6. Era III &mdash; Foundation Models: compact representations that transfer</h2>
 <p>The third act turns compact representations into a <i>reusable</i> object: the foundation model,
 pretrained once and transferred across domains, scenarios, and tasks. <b>GraphCLIP</b> (<i>WWW</i> 2025)
 brings the pretrain-then-transfer playbook to text-attributed graphs, making graph foundation models
-transferable across domains. The same idea, applied to users, yields the <b>FIND/FOUND</b>
-series: the first transferable and forecastable user-targeting foundation model (<i>WWW</i> 2025 industry
-track), <b>FOUNDv2</b>'s unified user <i>quantized tokenizers</i> for user representation (<i>KDD</i>
-2026, oral), and <b>Query-as-Anchor</b>'s scenario-adaptive user representation via an LLM
-(<i>KDD</i> 2026). FOUNDv2 is principle 3.2 (compressive representation) at the granularity of an entire
-user population: a user is compacted into quantised tokens that transfer.</p>
+transferable across domains. The same idea, applied to users, yields the <b>FOUND</b> series:
+FOUND, a transferable and forecastable user-targeting foundation model (<i>WWW</i> 2025 industry
+track); <b>FOUNDv2</b>'s unified user <i>quantized tokenizers</i> for user representation (<i>KDD</i>
+2026, oral; the paper describes it as the first framework to transform multi-source heterogeneous
+user data into a standardized and discrete token space); and the <b>Query as Anchor</b> framework's
+scenario-adaptive user representation via an LLM (<i>KDD</i> 2026). FOUNDv2 is principle 3.2
+(compressive representation) at the granularity of an entire user population: a user is compacted
+into quantised tokens that transfer.</p>
 
 <p>Foundation models are the <i>most compact representation yet</i> &mdash; a single pretrained object
 that compresses a whole graph or user population and is reused cheaply thereafter. They are also where
 the graph and language eras begin to fuse: text-attributed graphs (GraphCLIP) and LLM-driven user
-anchors (Query-as-Anchor) point forward to Era IV. Read across the two eras, the paradigm becomes
+anchors (Query as Anchor) point forward to Era IV. Read across the two eras, the paradigm becomes
 unmistakable. A foundation model <i>compresses</i> a graph or user population into one reusable object
 (GraphCLIP; FOUNDv2) that <i>transfers elastically</i> across domains, scenarios, and tasks. An LLM's
 context is <i>compressed</i> by reusing the KV cache instead of recomputing it (Decoupled Attention
@@ -452,16 +475,17 @@ by retrieving a sparse set of subgraphs rather than the whole corpus (Graph RAG)
 <p>When the data became language and knowledge, the index&rarr;retrieve&rarr;match&rarr;understand
 through-line re-emerged as RAG. The anchor of the era is the globally recognised survey
 <b>&ldquo;Graph Retrieval-Augmented Generation: A Survey&rdquo;</b> (<i>ACM TOIS</i> 2026,
-<b>ESI Highly Cited Paper</b>), which positions graph-structured retrieval as a first-class component
+<b>ESI Highly Cited Paper</b>; described in its paper as the first comprehensive overview of GraphRAG
+methodologies), which positions graph-structured retrieval as a first-class component
 of RAG. The thread extends it in both directions.</p>
 
 <p><b>Reasoning quality.</b> GTA-RAG augments multi-turn retrieval-augmented reasoning with
-graph-trajectory-augmented reinforcement learning (<i>EMNLP</i> 2026); M3GQA benchmarks multi-entity,
+graph-trajectory-augmented reinforcement learning (<i>EMNLP</i> 2026 Findings); M3GQA benchmarks multi-entity,
 multi-hop, multi-setting graph question answering (<i>ACL</i> 2025); subgraph retrieval is enhanced by
 graph&ndash;text alignment for commonsense QA (<i>ECML PKDD</i> 2024); Foresight-on-Graph brings
 vision-guided knowledge-graph reasoning with LLMs (<i>EMNLP</i> 2026); scalable and accurate graph
 reasoning is achieved with LLM-based multi-agents (<i>AAAI</i> 2026 Workshop); and a multi-agent
-framework scales graph chain-of-thought reasoning with efficient LLM serving.</p>
+framework (preprint) scales graph chain-of-thought reasoning with efficient LLM serving.</p>
 
 <p><b>Serving efficiency &mdash; Compact Computing applied to LLMs.</b> This is where the paradigm's
 machinery visibly crosses into the foundation-model stack: AutoRAGTuner provides a declarative
@@ -497,13 +521,14 @@ difference for preconditioning (<i>NeurIPS</i> 2023), and weighted sharpness-awa
 (<i>KDD</i> 2023), are compactness moves in <i>the optimizer state</i> (reusing gradient differences,
 regularising sharpness) &mdash; proving the principles apply to the learning algorithm itself, not only
 its data.</li>
-<li><b>Hardware-aware deep learning.</b> Woodpecker-DL accelerates deep neural networks via
+<li><b>Hardware-aware deep learning.</b> Woodpecker-DL (preprint) accelerates deep neural networks via
 hardware-aware multifaceted optimisations &mdash; a direct ancestor of the
 GPU/compiler co-design later applied to GNNs and LLMs.</li>
-<li><b>Parallel primitives.</b> LightScan (scan on many-core processors), SIMD-vectorised
-Kendall's tau, and parallel pairwise correlation on Xeon Phi clusters (<i>SBAC-PAD</i>
-2016) are pure distillations (principle 3.4) &mdash; compaction at the level of the primitive, unbound to
-any domain.</li>
+<li><b>Parallel primitives.</b> LightScan (preprint; scan on many-core processors), SIMD-vectorised
+Kendall's tau (preprint), and <b>LightPCC</b> for pairwise correlation on Xeon Phi clusters
+(<i>SBAC-PAD</i> 2016), described in its paper as the first parallel and distributed all-pairs PCC
+computation on Xeon Phi clusters, are pure distillations (principle 3.4) &mdash; compaction at the
+level of the primitive, unbound to any domain.</li>
 </ul>
 <p>In every instance compaction survives the change of subject &mdash; whether the compacted object is a
 multi-scale representation, a federated gradient, an optimizer state, or a bare primitive. Compact
@@ -575,9 +600,9 @@ is never assumed; the same default should govern LLM context and user/tokeniser 
 <li><b>Algorithm&ndash;system co-design for the foundation-model serving stack.</b> AutoRAGTuner,
 Decoupled Attention Fusion, CutAttn, and Twig are early instances; the agenda is a unified serving
 compiler that treats cache reuse, speculative execution, and retrieval as first-class co-design
-targets, in the lineage of G-Sparse and Woodpecker-DL. The same reading should extend to multimodal
-serving, where visual and textual tokens share a cache and retrieved evidence &mdash; an open direction
-rather than an established result.</li>
+targets, in the lineage of G-Sparse and Woodpecker-DL (preprint). The same reading should extend to
+multimodal serving, where visual and textual tokens share a cache and retrieved evidence &mdash; an
+open direction rather than an established result.</li>
 <li><b>Cross-disciplinary compaction.</b> Materials (PyCAC), privacy (DiVerFed), and optimization
 (AGD) show the principles holding across subjects beyond the four eras; the agenda is to apply them deliberately to scientific and industrial
 domains where data growth has outpaced compaction effort &mdash; quantitative finance, (bio)medicine,
@@ -589,14 +614,14 @@ Scaling Computational Intelligence is the name for carrying it forward.</p>
 
 <hr>
 
-<h2 id="references">References <span style="font-weight:normal;font-size:10pt">(selected, formally published work)</span></h2>
+<h2 id="references">References <span style="font-weight:normal;font-size:10pt">(selected)</span></h2>
 
 <h3>Genome / Sequence Intelligence <span class="tag t1">Era I</span></h3>
 <ol start="1">
 <li><u>Yongchao Liu</u>, B. Schmidt, D. L. Maskell. &ldquo;CUSHAW: a CUDA compatible short read aligner to large genomes based on the Burrows&ndash;Wheeler transform.&rdquo; <i>Bioinformatics</i>, 2012.</li>
 <li><u>Yongchao Liu</u>, T. Hankeln, B. Schmidt. &ldquo;Parallel and space-efficient construction of Burrows&ndash;Wheeler transform and suffix array for big genome data.&rdquo; <i>IEEE/ACM TCBB</i>, 2016.</li>
 <li><u>Yongchao Liu</u>, A. Wirawan, B. Schmidt. &ldquo;CUDASW++ 3.0: accelerating Smith&ndash;Waterman protein database search by coupling CPU and GPU SIMD instructions.&rdquo; <i>BMC Bioinformatics</i>, 2013.</li>
-<li><u>Yongchao Liu</u>, B. Schmidt, D. L. Maskell. &ldquo;Parallelized short read assembly of large genomes using de Bruijn graphs.&rdquo; <i>BMC Bioinformatics</i>, 2011. <i>(first large-graph compute problem)</i></li>
+<li><u>Yongchao Liu</u>, B. Schmidt, D. L. Maskell. &ldquo;Parallelized short read assembly of large genomes using de Bruijn graphs.&rdquo; <i>BMC Bioinformatics</i>, 2011. <i>(PASHA; an early large-graph compute problem in the record)</i></li>
 <li><u>Yongchao Liu</u>, B. Schmidt, D. L. Maskell. &ldquo;DecGPU: distributed error correction on massively parallel graphics processing units using CUDA and MPI.&rdquo; <i>BMC Bioinformatics</i>, 2011.</li>
 <li><u>Yongchao Liu</u>, J. Schr&ouml;der, B. Schmidt. &ldquo;Musket: a multistage <i>k</i>-mer spectrum based error corrector for Illumina sequence data.&rdquo; <i>Bioinformatics</i>, 2013.</li>
 <li><u>Yongchao Liu</u>, M. Loewer, S. Aluru, B. Schmidt. &ldquo;SNVSniffer: an integrated caller for germline and somatic SNVs based on Bayesian models.&rdquo; <i>IEEE BIBM</i> 2015 / <i>BMC Systems Biology</i>, 2016.</li>
@@ -655,6 +680,7 @@ Scaling Computational Intelligence is the name for carrying it forward.</p>
 <h3>Users &amp; trust intelligence <span class="tag t4">cross-era</span></h3>
 <ol start="50">
 <li>H. Li, Z. Chen, C. Li, R. Xiao, H. Deng, P. Zhang, <u>Yongchao Liu</u>, H. Tang. &ldquo;Path-based deep network for candidate item matching in recommenders.&rdquo; <i>SIGIR</i> 2021.</li>
+<li>J. Wang, Y. Zeng, T. Zhang, et&nbsp;al. &ldquo;Agent4POI: agentic context-conditioned affordance reasoning for multimodal point-of-interest recommendation.&rdquo; <i>ACM MM</i> 2026.</li>
 <li>Y. Yue, <u>Yongchao Liu</u>, S. Tong, M. Li, Z. Zhang, C. Wen, H. Bao, L. Gu, J. Gu, Y. Mu. &ldquo;Adaptive optimizers with sparse group lasso for neural networks in CTR prediction.&rdquo; <i>ECML-PKDD</i> 2021.</li>
 <li>Y. Luo, G. Wang, <u>Yongchao Liu</u>, J. Yue, W. Cheng, B. Fei. &ldquo;FAF: a risk detection framework on industry-scale graphs.&rdquo; <i>CIKM</i> 2023.</li>
 <li>S. Tian, X. Zeng, Y. Hu, B. Wang, <u>Yongchao Liu</u>, et&nbsp;al. &ldquo;GraphRPM: risk pattern mining on industrial large attributed graphs.&rdquo; <i>ECML PKDD</i> 2024.</li>
@@ -663,9 +689,9 @@ Scaling Computational Intelligence is the name for carrying it forward.</p>
 </ol>
 
 <h3>Retrieval-augmented reasoning, agents &amp; efficient LLM serving <span class="tag t5">Era IV</span></h3>
-<ol start="56">
+<ol start="57">
 <li>B. Peng, Y. Zhu, <u>Yongchao Liu</u>, X. Bo, H. Shi, C. Hong, Y. Zhang, S. Tang. &ldquo;Graph retrieval-augmented generation: a survey.&rdquo; <i>ACM TOIS</i>, 2026 (<b>ESI Highly Cited Paper</b>).</li>
-<li>J. Chen, <u>Yongchao Liu</u>, P. Qiu, J. Zheng, J. Zhang, Y. Zeng, Q. Zhang, X. Luo, Z. Qiao. &ldquo;GTA-RAG: graph-trajectory-augmented reinforcement learning for multi-turn retrieval-augmented reasoning.&rdquo; <i>EMNLP</i> 2026.</li>
+<li>J. Chen, <u>Yongchao Liu</u>, P. Qiu, J. Zheng, J. Zhang, Y. Zeng, Q. Zhang, X. Luo, Z. Qiao. &ldquo;GTA-RAG: graph-trajectory-augmented reinforcement learning for multi-turn retrieval-augmented reasoning.&rdquo; <i>EMNLP</i> 2026 Findings.</li>
 <li>Y. Hu, R. Lei, X. Huang, Z. Wei, <u>Yongchao Liu</u>. &ldquo;Scalable and accurate graph reasoning with LLM-based multi-agents.&rdquo; <i>AAAI</i> 2026 Workshop (WMAC).</li>
 <li>Y. Hu, R. Lei, Z. Wei, <u>Yongchao Liu</u>, C. Hong, J. Zheng, J. Zhang. &ldquo;Foresight-on-Graph: vision-guided knowledge graph reasoning with large language models.&rdquo; <i>EMNLP</i> 2026.</li>
 <li>B. Peng, <u>Yongchao Liu</u>, X. Bo, J. Guo, Y. Zhu, X. Fan, C. Hong, Y. Zhang. &ldquo;M3GQA: a multi-entity multi-hop multi-setting graph question answering benchmark.&rdquo; <i>ACL</i> 2025.</li>
@@ -677,12 +703,12 @@ Scaling Computational Intelligence is the name for carrying it forward.</p>
 </ol>
 
 <h3>Cross-disciplinary explorations</h3>
-<ol start="66">
+<ol start="67">
 <li>Y. Yue, Z. Ye, J. Jiang, <u>Yongchao Liu</u>, K. Zhang. &ldquo;AGD: an auto-switchable optimizer using stepwise gradient difference for preconditioning matrix.&rdquo; <i>NeurIPS</i> 2023.</li>
 <li>Y. Yue, J. Jiang, Z. Ye, G. Ning, <u>Yongchao Liu</u>, K. Zhang. &ldquo;Sharpness-aware minimization revisited: weighted sharpness as a regularization term.&rdquo; <i>KDD</i> 2023.</li>
 <li>P. Qiu, Y. Pu, <u>Yongchao Liu</u>, W. Liu, Y. Yue, X. Zhu, L. Li, J. Li, S. Ji. &ldquo;Integer is Enough: when vertical federated learning meets rounding.&rdquo; <i>AAAI</i> 2024.</li>
 <li>P. Qiu, <u>Yongchao Liu</u>, X. Zeng. &ldquo;DiVerFed: distribution-aware vertical federated learning for missing information.&rdquo; <i>KSEM</i> 2024 (Best Student Paper).</li>
-<li><u>Yongchao Liu</u>, T. Pan, S. Aluru. &ldquo;Parallel pairwise correlation computation on Intel Xeon Phi clusters.&rdquo; <i>SBAC-PAD</i> 2016.</li>
+<li><u>Yongchao Liu</u>, T. Pan, S. Aluru. &ldquo;Parallel pairwise correlation computation on Intel Xeon Phi clusters.&rdquo; <i>SBAC-PAD</i> 2016. <i>(LightPCC)</i></li>
 <li>S. Xu, T. Payne, H. Chen, <u>Yongchao Liu</u>, L. Xiong, Y. Chen, D. McDowell. &ldquo;PyCAC: the concurrent atomistic-continuum simulator with a Python scripting interface.&rdquo; <i>J. Materials Research</i>, 2018; <i>TMS</i> 2018.</li>
 </ol>
 
